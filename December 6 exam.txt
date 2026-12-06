@@ -1,0 +1,367 @@
+Question 1
+Answer: B. JDK supplies development tools, JRE runtime libraries and support, JVM executes bytecode.
+
+Question 2
+Answer: 3:2. Integer division truncates toward zero; remainder is 2.
+
+Question 3
+Answer: C. Narrowing can lose information; narrowing integer types can wrap.
+
+Question 4
+Answer: 6 10. Postfix returns 4 then increments x to 5; prefix increments to 6 then returns 6.
+
+Question 5
+Answer: nextInt() leaves the line ending behind.
+int age = scanner.nextInt();
+scanner.nextLine();
+String name = scanner.nextLine();
+
+Question 6
+Answer: B. Strings are immutable.
+
+Question 7
+Answer: Output:
+true
+false
+true
+The literals share a pooled reference; new String creates a distinct object; equals compares content.
+
+Question 8
+Answer: C. StringBuffer is synchronized; StringBuilder is generally preferred for single-threaded construction.
+
+Question 9
+Answer: Null is treated as false; internal whitespace remains significant.
+static boolean isPalindrome(String input) {
+    if (input == null) return false;
+    String s = input.strip();
+    return s.equalsIgnoreCase(new StringBuilder(s).reverse().toString());
+}
+
+Question 10
+Answer: C. Indexes run from 0 to n - 1.
+
+Question 11
+Answer: 0,7,3. Integer array elements default to zero; index 1 is assigned 7; length is 3.
+
+Question 12
+Answer: Java copies the primitive value or the reference value. Arrays are objects, so their reference is copied too. Mutating a shared object is visible to the caller, but reassigning the parameter is not.
+static void change(int[] a) { a[0] = 99; }
+
+Question 13
+Answer: C. Overloading uses different parameter lists and compile-time resolution.
+
+Question 14
+Answer: A default constructor is generated only if no constructor is declared. Explicitly provide a no-argument constructor.
+class Student {
+    String name;
+    Student(String name) { this.name = name; }
+    Student() { this("Unknown"); }
+}
+
+Question 15
+Answer: B. Protected permits same-package access and subclass access across packages, subject to protected-access rules.
+
+Question 16
+Answer: Overloading selects a signature at compile time using declared types; overriding replaces inherited instance-method behavior and dispatches at runtime according to the actual object. These are compile-time and runtime polymorphism respectively.
+
+Question 17
+Answer: Cat. Runtime dispatch selects the overridden method of the actual Cat object.
+
+Question 18
+Answer: C. Interfaces define contracts; a class can implement multiple interfaces.
+
+Question 19
+Answer: Prefer composition when a class has a collaborator rather than being a subtype. A Car has an Engine; it can replace or delegate to that engine. Deep inheritance increases coupling and makes changes to base classes risky.
+
+Question 20
+Answer: B. LinkedHashSet preserves insertion order and rejects duplicates.
+
+Question 21
+Answer: No output. In typical OpenJDK ArrayList implementations this exact loop finishes without throwing, leaving [Mona]: removing Ali reduces size to the iterator cursor, so hasNext() returns false. Direct structural modification during iteration is unsafe; fail-fast detection is not guaranteed. Use names.removeIf(n -> n.equals("Ali")); or an iterator's own remove method.
+
+Question 22
+Answer: ArrayList indexed access is O(1); middle insertion/removal is O(n) due to shifting. LinkedList indexed access is O(n); insertion/removal at an already located node via iterator is O(1), but finding it is O(n). ArrayList is usually preferable for general lists; LinkedList can serve as a deque, although ArrayDeque is often preferable.
+
+Question 23
+Answer: B. HashMap stores key-value pairs without guaranteed iteration order.
+
+Question 24
+Answer: TreeSet needs natural ordering (Employee implements Comparable<Employee> with compareTo) or an explicit comparator, e.g. new TreeSet<Employee>(Comparator.comparingInt(Employee::getId)). Comparison returning zero means duplicate for the set; use an ordering consistent with equality where possible.
+
+Question 25
+Answer: A. Equal objects must have equal hash codes; collisions are allowed.
+
+Question 26
+Answer: equals(Person) overloads rather than overrides equals(Object). Collections may use inherited identity equality instead of intended logical equality. Override public boolean equals(Object other) and compatible hashCode(); use @Override to catch signature mistakes.
+
+Question 27
+Answer: C. NullPointerException is unchecked.
+
+Question 28
+Answer: Catch subclasses before superclasses; otherwise the IOException handler is unreachable.
+try {
+    java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("data.txt"));
+} catch (java.io.IOException e) {
+    System.err.println(e.getMessage());
+} catch (Exception e) {
+    System.err.println(e.getMessage());
+}
+
+Question 29
+Answer: throw raises an exception object; throws declares possible exceptions in a method signature. A custom checked exception extends Exception (not RuntimeException) and suits recoverable failures callers should handle or declare. An unchecked exception extends RuntimeException and often represents invalid arguments or violated invariants.
+
+Question 30
+Answer: C. A terminal operation triggers stream processing.
+
+Question 31
+Answer: 2. Filter retains 2, 2, 4; distinct retains 2, 4; count is terminal and returns 2.
+
+Question 32
+Answer: Assuming a numeric salary getter and a name getter:
+List<String> names = employees.stream()
+    .filter(e -> e.getSalary() > threshold)
+    .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+    .map(Employee::getName)
+    .collect(java.util.stream.Collectors.toList());
+
+Question 33
+Answer: Optional represents a possibly absent non-null value. of requires non-null; ofNullable accepts null as empty; orElse returns a fallback when empty (fallback expression evaluated eagerly); orElseThrow throws when empty; ifPresent executes a consumer only when a value exists.
+
+Question 34
+Answer: Define a PaymentStrategy interface with pay(amount). CashPayment, CardPayment and WalletPayment implement their own processing. PaymentService (context) receives a strategy and delegates payment to it; new strategies can be introduced without modifying the context. Use BigDecimal for monetary amounts.
+
+Question 35
+Answer: Single Responsibility Principle: file reading, validation and notifications have different reasons to change. Extract FileReaderService, DataValidator and NotificationService, coordinated by an application service. Factory Method can let subclasses decide which notification sender to create.
+
+Question 36
+Answer: B. PRIMARY KEY uniquely identifies rows and disallows NULL.
+
+Question 37
+Answer: Oracle 12c+ identity syntax replaces AUTO_INCREMENT; VARCHAR2 is Oracle's recommended character type.
+CREATE TABLE students (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(50) NOT NULL
+);
+
+Question 38
+Answer: One primary key constraint per table (possibly composite), multiple UNIQUE constraints allowed. Both enforce uniqueness; primary key columns cannot be NULL. A single-column UNIQUE constraint permits multiple NULLs; composite unique keys have additional Oracle-specific null rules.
+
+Question 39
+Answer: C. CREATE TABLE is DDL.
+
+Question 40
+Answer: CREATE TABLE students (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(100) NOT NULL,
+    email VARCHAR2(254) UNIQUE,
+    age NUMBER CHECK (age >= 16)
+);
+The question only requires name to be non-null; add NOT NULL to email or age if mandatory. This is an independent alternative to Q37.
+
+Question 41
+Answer: B. WHERE filters rows before grouping.
+
+Question 42
+Answer: 4, 3, 4250. Four rows, three distinct salaries, sum 17000 divided by four.
+
+Question 43
+Answer: Remove employee_name because it is neither grouped nor aggregated.
+SELECT department_id, AVG(salary)
+FROM employees GROUP BY department_id;
+
+Question 44
+Answer: B. HAVING filters groups after aggregation.
+
+Question 45
+Answer: SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5
+ORDER BY employee_count DESC;
+
+Question 46
+Answer: INNER retains matches only; LEFT retains all left rows; RIGHT retains all right rows; FULL retains unmatched rows from both sides as well as matches. Missing-side columns are NULL.
+
+Question 47
+Answer: SELECT d.department_id, d.department_name, e.employee_name
+FROM departments d
+LEFT JOIN employees e ON e.department_id = d.department_id;
+
+Question 48
+Answer: Right columns are NULL. COUNT(*) counts the preserved row; COUNT(right_table.primary_key) ignores its NULL key, contributing zero.
+
+Question 49
+Answer: A. TO_CHAR formats dates or numbers as character output.
+
+Question 50
+Answer: SELECT salary, CASE
+    WHEN salary >= 10000 THEN 'High'
+    WHEN salary >= 5000 THEN 'Medium'
+    ELSE 'Low'
+END AS salary_level
+FROM employees;
+
+Question 51
+Answer: A single-row subquery returns at most one row and supports scalar comparisons. A multiple-row subquery can return several rows. IN tests membership; ANY requires a comparison to be true for at least one value; ALL requires it for every value. NULL can produce UNKNOWN.
+
+Question 52
+Answer: SELECT * FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+
+Question 53
+Answer: A scalar = comparison against several rows raises ORA-01427. For membership use, for example:
+WHERE department_id IN (SELECT department_id FROM departments)
+
+Question 54
+Answer: B. REVOKE removes privileges.
+
+Question 55
+Answer: DELETE removes rows; UPDATE changes column values. WHERE restricts affected rows. Omitting it affects every row in the table.
+
+Question 56
+Answer: ROLLBACK undoes all uncommitted changes in the current transaction, including the successful first update. A failed statement normally rolls back that statement alone; explicitly rolling back the transaction preserves atomicity.
+
+Question 57
+Answer: Assuming accounts(account_id, balance), distinct account IDs and a positive amount, execute as one transaction with autocommit disabled:
+DECLARE
+    v_amount NUMBER := :amount;
+BEGIN
+    IF v_amount IS NULL OR v_amount <= 0 OR :source_id = :target_id THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Invalid transfer');
+    END IF;
+    UPDATE accounts SET balance = balance - v_amount
+    WHERE account_id = :source_id AND balance >= v_amount;
+    IF SQL%ROWCOUNT <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Invalid source or insufficient funds');
+    END IF;
+    UPDATE accounts SET balance = balance + v_amount
+    WHERE account_id = :target_id;
+    IF SQL%ROWCOUNT <> 1 THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Invalid destination');
+    END IF;
+    COMMIT;
+EXCEPTION WHEN OTHERS THEN
+    ROLLBACK;
+    RAISE;
+END;
+/
+Run in a dedicated transaction; rollback also undoes other uncommitted work in that transaction.
+
+Question 58
+Answer: Correlate the inner query's department with the outer employee's department.
+SELECT e.* FROM employees e
+WHERE e.salary > (
+    SELECT AVG(i.salary) FROM employees i
+    WHERE i.department_id = e.department_id
+);
+
+Question 59
+Answer: Departments 1:N Doctors; Doctors 1:N Appointments; Patients 1:N Appointments; Appointments 1:N Prescriptions. Prescriptions and Medicines have an M:N relationship resolved by PrescriptionItems(prescription_id, medicine_id, dosage, quantity), with a composite primary key or separate ID. Primary keys identify records; foreign keys enforce valid references.
+
+Question 60
+Answer: C. DCL controls privileges (GRANT, REVOKE).
+
+Question 61
+Answer: B. Web container manages servlet lifecycle and dispatch.
+
+Question 62
+Answer: Browser sends HTTP request; server/container maps URL to servlet, creates request/response objects, invokes service and the appropriate handler. Servlet processes input, invokes application logic and writes or forwards the response. Container returns status, headers and body to browser.
+
+Question 63
+Answer: C. init() runs once per servlet instance before serving requests.
+
+Question 64
+Answer: False. A servlet instance normally handles multiple concurrent requests using different threads. Mutable instance fields can be shared and must not store request-specific state.
+
+Question 65
+Answer: Concurrent requests can overwrite the same username field and expose another user's data. Use a local variable or request attribute instead.
+String username = request.getParameter("username");
+request.setAttribute("username", username);
+
+Question 66
+Answer: C. 404 Not Found.
+
+Question 67
+Answer: GET form values appear in the URL query string; GET is suited to safe retrieval. POST normally carries values in the request body and suits submissions that change state. POST is not encryption; HTTPS is necessary for sensitive data.
+
+Question 68
+Answer: import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+import java.io.IOException;
+
+@WebServlet("/students")
+public class StudentServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response) throws IOException {
+        String id = request.getParameter("id");
+        if (id == null) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+        response.setContentType("text/plain;charset=UTF-8");
+        response.getWriter().println(id);
+    }
+}
+
+Question 69
+Answer: B. response.sendRedirect().
+
+Question 70
+Answer: Forward dispatches internally using the same request/response, preserving request attributes and browser URL. Redirect sends a redirect status and Location; browser makes a new request, changes URL and loses original request attributes.
+
+Question 71
+Answer: Configure encoding and content type before obtaining the writer.
+response.setContentType("text/html;charset=UTF-8");
+response.getWriter().println("مرحبا");
+
+Question 72
+Answer: D. Application scope is shared across the web application.
+
+Question 73
+Answer: ServletConfig holds configuration for one servlet; init-param defines servlet-specific settings. ServletContext represents the web application and provides shared resources and context-param values for application-wide configuration.
+
+Question 74
+Answer: Assuming students has already been retrieved:
+request.setAttribute("students", students);
+request.getRequestDispatcher("/WEB-INF/views/students.jsp")
+       .forward(request, response);
+
+Question 75
+Answer: A. EL accesses scoped attributes and bean properties without scriptlets.
+
+Question 76
+Answer: JSP is the view and should render data, not open database connections. DAO handles JDBC queries, Service handles business logic, Controller coordinates and passes data to JSP using request attributes.
+
+Question 77
+Answer: Model represents data and business logic; View renders the UI; Controller handles requests. Browser → Controller → Service → DAO → database; results return through DAO and Service to Controller, which sets request attributes and forwards to JSP; JSP renders HTML returned to browser.
+
+Question 78
+Answer: POST credentials over HTTPS; service retrieves user via parameterized DAO query and verifies password against stored salted hash. On success invalidate any old session, create a new session and store a safe user ID; redirect to protected page. Protected endpoints check session authentication. Logout via POST invalidates session and redirects to login. Reject invalid credentials without revealing which field was wrong.
+// After successful credential verification:
+HttpSession old = request.getSession(false);
+if (old != null) old.invalidate();
+request.getSession(true).setAttribute("userId", user.getId());
+response.sendRedirect(request.getContextPath() + "/home");
+// In a separate logout handler:
+HttpSession session = request.getSession(false);
+if (session != null) session.invalidate();
+response.sendRedirect(request.getContextPath() + "/login");
+
+Question 79
+Answer: Creating physical connections repeatedly costs network, authentication and database resources. Configure a pooled DataSource in Tomcat, look it up through JNDI, borrow a connection per operation and close it with try-with-resources to return it to the pool.
+javax.sql.DataSource ds = (javax.sql.DataSource)
+    new javax.naming.InitialContext().lookup("java:comp/env/jdbc/StudentDB");
+try (java.sql.Connection c = ds.getConnection()) {
+    // Execute database operations.
+}
+
+Question 80
+Answer: Plaintext passwords expose credentials if the database leaks; concatenated SQL permits SQL injection. Store a salted password hash using a dedicated password hashing algorithm such as Argon2id, bcrypt or PBKDF2, with a unique random salt. Use PreparedStatement parameters for user values.
+try (java.sql.PreparedStatement ps = connection.prepareStatement(
+        "INSERT INTO users (username, password_hash) VALUES (?, ?)")) {
+    ps.setString(1, username);
+    ps.setString(2, encodedPasswordHash);
+    ps.executeUpdate();
+}
+The encoded hash includes algorithm parameters and salt; never store the original password.
